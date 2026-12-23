@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>Погода в городах</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-decor" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon" aria-hidden="true">🌤️</span>
+        <div>
+          <h1>Погода в городах</h1>
+          <p class="subtitle">Текущая погода и прогноз на 5 дней</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Поиск -->
+    <section class="search-section" aria-label="Поиск города">
+      <form id="search-form" class="search-form" novalidate>
+        <div class="search-field">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="text"
+            id="city-input"
+            class="search-input"
+            placeholder="Введите название города…"
+            autocomplete="off"
+            aria-label="Название города"
+          />
+        </div>
+        <div class="search-actions">
+          <button type="submit" class="btn btn-primary" id="search-btn">
+            Найти
+          </button>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            id="geo-btn"
+            title="Определить местоположение"
+          >
+            <span aria-hidden="true">📍</span>
+            <span class="btn-label">Моё местоположение</span>
+          </button>
+        </div>
+      </form>
+      <p id="search-hint" class="hint" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- История городов -->
+    <section class="history-section" id="history-section" hidden>
+      <h2 class="section-title">
+        <span class="section-icon" aria-hidden="true">🕘</span>
+        Последние города
+      </h2>
+      <div id="history-list" class="history-list"></div>
+    </section>
+
+    <!-- Скелетон загрузки -->
+    <div id="loading" class="skeleton" hidden aria-hidden="true">
+      <div class="skeleton-card skeleton-hero"></div>
+      <div class="skeleton-grid">
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+    </div>
+
+    <!-- Ошибка -->
+    <div id="error-box" class="error-box" hidden role="alert">
+    <span class="error-icon" aria-hidden="true">⚠️</span>
+    <div class="error-content">
+        <p id="error-text"></p>
+        <button type="button" class="btn btn-secondary btn-sm" id="retry-btn">
+        Повторить
+        </button>
+    </div>
+    </div>
+
+    <!-- Результаты -->
+    <section id="weather-result" class="weather-result" hidden>
+      <h2 id="city-title" class="city-title"></h2>
+
+      <!-- Текущая погода -->
+      <div class="current-weather card hero-card">
+        <div class="current-main">
+          <span id="current-icon" class="weather-icon" aria-hidden="true"></span>
+          <div class="current-text">
+            <div id="current-temp" class="current-temp"></div>
+            <div id="current-desc" class="current-desc"></div>
+          </div>
+        </div>
+        <div class="current-details">
+          <div class="detail">
+            <span class="detail-icon" aria-hidden="true">💧</span>
+            <span class="detail-label">Влажность</span>
+            <span id="current-humidity" class="detail-value"></span>
+          </div>
+          <div class="detail">
+            <span class="detail-icon" aria-hidden="true">💨</span>
+            <span class="detail-label">Ветер</span>
+            <span id="current-wind" class="detail-value"></span>
+          </div>
+          <div class="detail">
+            <span class="detail-icon" aria-hidden="true">🌡️</span>
+            <span class="detail-label">Ощущается</span>
+            <span id="current-feels" class="detail-value"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Прогноз -->
+      <h3 class="section-title">
+        <span class="section-icon" aria-hidden="true">📅</span>
+        Прогноз на 5 дней
+      </h3>
+      <div id="forecast-list" class="forecast-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      Данные предоставлены
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>
+    </p>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
